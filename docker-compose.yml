@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  edgenet:
+    build: .
+    container_name: edgenet-app
+    volumes:
+      - ./results:/app/results
+      - ./logs:/app/logs
+    environment:
+      - PYTHONPATH=/app
+    restart: unless-stopped
+    # Uncomment below if you want to run a web service
+    # ports:
+    #   - "8000:8000"
